@@ -1,0 +1,19 @@
+{
+  "id": "tomandjerry223/rsna-knee-07-mrnet-untrained-check",
+  "title": "RSNA Knee 07 MRNet Untrained Check",
+  "code_file": "07_mrnet_untrained_check.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-04-preprocess-mrnet-cpu"
+  ],
+  "model_sources": []
+}

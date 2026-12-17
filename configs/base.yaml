@@ -1,0 +1,24 @@
+seed: 42
+num_folds: 5
+fold_to_run: 0
+
+data:
+  img_size: 256
+  num_slices: 16
+  use_25d: true
+  planes: ["sagittal"]
+
+model:
+  backbone: "resnet34d"
+  pretrained: true
+  num_classes: 12
+  drop_rate: 0.2
+
+train:
+  epochs: 15
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  amp: true
+  loss: "bce"
+  weak_label_weight: 0.0

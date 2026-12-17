@@ -1,0 +1,21 @@
+{
+  "id": "tomandjerry223/rsna-knee-12-submit-hyk-full",
+  "title": "RSNA Knee 12 Submit HYK Full",
+  "code_file": "12_submit_hyk_full.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "tomandjerry223/hyk-src-code"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-11-hyk-train-25d-full"
+  ],
+  "model_sources": []
+}

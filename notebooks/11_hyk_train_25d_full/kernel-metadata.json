@@ -1,0 +1,21 @@
+{
+  "id": "tomandjerry223/rsna-knee-11-hyk-train-25d-full",
+  "title": "RSNA Knee 11 HYK Train 25D Full",
+  "code_file": "11_hyk_train_25d_full.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "stevenleehans/rsna-knee-llm-report-labels"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-10-hyk-preprocess-5slot-cpu"
+  ],
+  "model_sources": []
+}

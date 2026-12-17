@@ -1,0 +1,19 @@
+{
+  "id": "tomandjerry223/rsna-knee-10-hyk-preprocess-5slot-cpu",
+  "title": "RSNA Knee 10 HYK Preprocess 5Slot CPU",
+  "code_file": "10_hyk_preprocess_5slot_cpu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "tomandjerry223/hyk-src-code"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

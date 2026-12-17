@@ -1,0 +1,21 @@
+{
+  "id": "tomandjerry223/rsna-knee-06-train-howsyourknee-25d",
+  "title": "RSNA Knee 06 Train HowsYourKnee 25D",
+  "code_file": "06_train_howsyourknee_25d.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "stevenleehans/rsna-knee-llm-report-labels"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-04-preprocess-mrnet-cpu"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "tomandjerry223/rsna-knee-05-train-mrnet-baseline",
+  "title": "RSNA Knee 05 Train MRNet Baseline",
+  "code_file": "05_train_mrnet_baseline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "stevenleehans/rsna-knee-llm-report-labels"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-04-preprocess-mrnet-cpu"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "tomandjerry223/rsna-knee-01-eda-metadata-reports",
+  "title": "RSNA Knee 01 EDA Metadata Reports",
+  "code_file": "01_eda_metadata_reports.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

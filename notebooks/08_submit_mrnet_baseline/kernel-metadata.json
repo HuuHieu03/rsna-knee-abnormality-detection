@@ -1,0 +1,19 @@
+{
+  "id": "tomandjerry223/rsna-knee-08-submit-mrnet-baseline",
+  "title": "RSNA Knee 08 Submit MRNet Baseline",
+  "code_file": "08_submit_mrnet_baseline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-05-train-mrnet-baseline"
+  ],
+  "model_sources": []
+}
