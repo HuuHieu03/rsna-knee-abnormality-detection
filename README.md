@@ -52,6 +52,7 @@ Dự án cuối kỳ (6 ngày) phân tích, thực nghiệm và viết báo cáo
 | **Exp-01** | **HYK-3s (rút gọn)** (`EffNetV2-S` shared, 3-slot, chưa hiệu chỉnh) | `0.8289` | `0.834` | `0.817` |
 | **Exp-02** | **HYK-Full (repo gốc)** (5-slot gốc + Laterality + Label Cal + `site_bias`) | `0.8488` | **`0.880`** | **`0.857`** |
 | Blend | Ensemble (`0.4 MRNet + 0.6 HYK-Full`) | **`0.8790`** | *(chưa nộp)* | *(chưa nộp)* |
+| **SOTA Ref** | **`kain205/howsyourknee` Compact Ensemble 9 ckpts** (tái lập nguyên bản) | — | **`0.965`** | **`0.954`** |
 
 ## 5. Tài liệu quan trọng
 - Kế hoạch & kết quả Survey dữ liệu: [docs/data_survey_plan.md](docs/data_survey_plan.md)
