@@ -1,0 +1,21 @@
+{
+  "id": "tomandjerry223/rsna-knee-15-train-mrnet-v2-5slot",
+  "title": "RSNA Knee 15 Train MRNet V2 5Slot",
+  "code_file": "15_train_mrnet_v2_5slot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "stevenleehans/rsna-knee-llm-report-labels"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-10-hyk-preprocess-5slot-cpu"
+  ],
+  "model_sources": []
+}

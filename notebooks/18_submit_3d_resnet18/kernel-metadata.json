@@ -1,0 +1,21 @@
+{
+  "id": "tomandjerry223/rsna-knee-18-submit-3d-resnet18",
+  "title": "RSNA Knee 18 Submit 3D ResNet18",
+  "code_file": "18_submit_3d_resnet18.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "tomandjerry223/hyk-src-code"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-16-train-3d-resnet18-5slot"
+  ],
+  "model_sources": []
+}

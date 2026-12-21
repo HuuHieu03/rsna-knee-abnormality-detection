@@ -1,0 +1,21 @@
+{
+  "id": "tomandjerry223/rsna-knee-20-train-dinov2-s-5slot",
+  "title": "RSNA Knee 20 Train DINOv2-S 5Slot",
+  "code_file": "20_train_dinov2_s_5slot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "stevenleehans/rsna-knee-llm-report-labels"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-10-hyk-preprocess-5slot-cpu"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "tomandjerry223/rsna-knee-23-submit-dinov2-s",
+  "title": "RSNA Knee 23 Submit DINOv2-S",
+  "code_file": "23_submit_dinov2_s.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "tomandjerry223/hyk-src-code"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-20-train-dinov2-s-5slot"
+  ],
+  "model_sources": []
+}

@@ -35,7 +35,7 @@ Dự án cuối kỳ (6 ngày) phân tích, thực nghiệm và viết báo cáo
    - Mỗi lần chạy thí nghiệm xong phải cập nhật kết quả vào `docs/experiment_log.csv` và ghi nhận vào `worklogs/<ten_thanh_vien>/`.
    - Dùng chung `seed=42` và chung file `folds.csv` cho mọi thử nghiệm.
 
-## 4. Kết quả Thực nghiệm hiện tại (Cập nhật 2026-12-17)
+## 4. Kết quả Thực nghiệm hiện tại (Cập nhật 2026-12-21)
 
 ### A. Weak Supervision (Trích xuất nhãn từ `Report` trên 58 Gold Studies)
 | Phiên bản | Phương pháp | Gold-58 Macro-AUC |
@@ -48,10 +48,15 @@ Dự án cuối kỳ (6 ngày) phân tích, thực nghiệm và viết báo cáo
 | Exp ID | Mô hình & Pipeline | Local Gold-58 | **Kaggle Public LB** | **Kaggle Private LB** |
 | :--- | :--- | :---: | :---: | :---: |
 | Sanity | Untrained MRNet (Epoch 0, ImageNet + random head) | `0.4818` | — | — |
-| **Exp-00** | **MRNet Baseline** (`ResNet18` 3 nhánh + Max Pool, 3-slot) | `0.8679` | **`0.870`** | **`0.860`** |
-| **Exp-01** | **HYK-3s (rút gọn)** (`EffNetV2-S` shared, 3-slot, chưa hiệu chỉnh) | `0.8289` | `0.834` | `0.817` |
-| **Exp-02** | **HYK-Full (repo gốc)** (5-slot gốc + Laterality + Label Cal + `site_bias`) | `0.8488` | **`0.880`** | **`0.857`** |
-| Blend | Ensemble (`0.4 MRNet + 0.6 HYK-Full`) | **`0.8790`** | *(chưa nộp)* | *(chưa nộp)* |
+| **Exp-06** | **DINOv2-S** (`vit_small_patch14_dinov2`, 5-slot Concat, underfit) | `0.7010` | `0.729` | `0.689` |
+| **Exp-01** | **HYK-3s (rút gọn)** (`EffNetV2-S` shared, 3-slot, có H-flip) | `0.8289` | `0.834` | `0.817` |
+| **Exp-04** | **3D ResNet-18** (`r3d_18`, 5-slot 3D `112×112` + `site_bias`) | `0.8352` | `0.859` | `0.840` |
+| **Exp-00** | **MRNet Baseline** (3× `ResNet18` + Max Pool, 3-slot) | `0.8679` | `0.870` | `0.860` |
+| **Exp-02** | **HYK-Full (repo gốc)** (5-slot + Laterality + Label Cal + `site_bias`) | `0.8488` | `0.880` | `0.857` |
+| **Exp-03** | **MRNet-v2** (3× `ResNet34` 2.5D + `Mean+Max`, 5-slot + `site_bias`) | `0.8550` | — | — |
+| **Exp-05** | **ConvNeXt-S (in22k)** (5-slot `Concat+Mask` + Expert-Rate Cal + `site_bias`) | `0.8571` | `0.868` | `0.856` |
+| **Ens-4** | **Ensemble 4 kiến trúc tự train** (`MRNet + HYK-Full + MRNet-v2 + 3D-R18`) | `0.8925` | **`0.902`** | `0.885` |
+| **Ens-5** | **Ensemble 5 kiến trúc tự train** (`Ens-4 + ConvNeXt-S`, loại `DINOv2-S`) | **`0.8945`** | **`0.902`** | **`0.886`** |
 | **SOTA Ref** | **`kain205/howsyourknee` Compact Ensemble 9 ckpts** (tái lập nguyên bản) | — | **`0.965`** | **`0.954`** |
 
 ## 5. Tài liệu quan trọng

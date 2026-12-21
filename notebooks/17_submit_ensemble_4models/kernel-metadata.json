@@ -1,0 +1,24 @@
+{
+  "id": "tomandjerry223/rsna-knee-17-submit-ensemble-4models",
+  "title": "RSNA Knee 17 Submit Ensemble 4Models",
+  "code_file": "17_submit_ensemble_4models.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "tomandjerry223/hyk-src-code"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": [
+    "tomandjerry223/rsna-knee-05-train-mrnet-baseline",
+    "tomandjerry223/rsna-knee-11-hyk-train-25d-full",
+    "tomandjerry223/rsna-knee-15-train-mrnet-v2-5slot",
+    "tomandjerry223/rsna-knee-16-train-3d-resnet18-5slot"
+  ],
+  "model_sources": []
+}
