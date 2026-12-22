@@ -175,7 +175,23 @@ $$\hat{p}_{\text{Ens-5}} = 0.22\,p_{\text{MRNet}} + 0.22\,p_{\text{HYK-Full}} + 
 
 ## 4. Kết quả Thực nghiệm & Phân tích Ablation (Experiments & Results)
 
-### 4.1. Tiến trình điểm số trên Gold-58 và Kaggle Leaderboard
+### 4.1. Mạch tiến hóa Thực nghiệm (Concept → Thực hiện → Kết quả)
+
+Toàn bộ các lần chạy được thiết kế theo chuỗi kiểm chứng giả thuyết nối tiếp nhau, trong đó mỗi thử nghiệm mới giải quyết trực tiếp điểm nghẽn phát hiện từ thử nghiệm trước:
+
+1. **Kiểm định nguồn nhãn yếu (`Silver v1 → v2 → LLM`):** Kiểm tra giả thuyết liệu Regex có đủ thay thế LLM trên báo cáo đa ngôn ngữ. Kết quả trên 58 ca Gold (`Regex v1: 0.6358` → `Regex v2: 0.6971` → `LLM: 0.8927 / 0.8936`) khẳng định bắt buộc phải dùng nhãn LLM làm gốc huấn luyện.
+2. **`Sanity Check` — Untrained MRNet (`07`):** Đo mức sàn Epoch 0 trước khi train (`0.4818` trên Gold-58), xác nhận pipeline đánh giá không rò rỉ dữ liệu.
+3. **`Exp-00` — `MRNet Baseline` (`05`, `08`):** Hiện đại hóa triết lý 3 nhánh mặt phẳng tách biệt của MRNet (Bien et al., 2018) bằng 3 nhánh `ResNet18` (2D) + `MaxPool` trên cache 3-slot. Đạt mốc chuẩn cao **`0.8679` Gold-58 | `0.870 Public` | `0.860 Private`**.
+4. **`Exp-01` — `HYK-3s Adapted` (`06`, `09`):** Thử chuyển sang 1 backbone 2.5D dùng chung (`EfficientNetV2-S`) trên cùng cache 3-slot và thêm Random Horizontal Flip. Điểm tụt xuống **`0.8289` Gold-58 | `0.834 Public` | `0.817 Private`** (`MCL` giảm mạnh xuống `0.7324`), phát hiện lỗi giải phẫu nghiêm trọng do lật ngang đảo `Medial ↔ Lateral`.
+5. **`Exp-02` — `HYK-Full` (`11`, `12`):** Giữ nguyên backbone `EfficientNetV2-S`, chuyển sang tiền xử lý **5-slot gốc từ repo `kain205/howsyourknee` (`src/howsyourknee/preprocess.py`)**, bỏ Horizontal Flip, thêm hiệu chuẩn `0.5 → 0.05` và `site_bias` 9 nhóm ngôn ngữ. Điểm bật tăng **`+0.046 Public / +0.040 Private`** lên **`0.880 / 0.857`** (`MCL` phục hồi `+0.161` lên `0.8934`), chứng minh tính toàn vẹn giải phẫu là đòn bẩy quan trọng nhất.
+6. **`Exp-03` — `MRNet-v2` (`15`):** Lai ghép thiết kế 3 nhánh riêng theo mặt phẳng (`3× ResNet34 2.5D` + `Mean+Max`) với dữ liệu 5-slot, Calibration và `site_bias`. Đạt **`0.8550` Gold-58**, đứng #1 đơn lẻ ở `Medial Meniscus (0.917)`, `MCL (0.916)`, `Baker's (0.987)` và `Synovitis (0.783)`.
+7. **`Exp-04` — `3D ResNet-18` (`16`, `18`):** Kiểm chứng giả thuyết tích chập 3 chiều (`r3d_18`, `5×12×112×112`) nắm bắt tốt cấu trúc giải phẫu chạy xiên liên tục. Đạt **`0.8352` Gold-58 | `0.859 Public` | `0.840 Private`** và đứng **#1 toàn bảng ở `ACL (0.9436)`**, dù chịu thiệt ở `Fracture (0.724)` do độ phân giải `112×112`.
+8. **`Exp-05` — `ConvNeXt-Small in22k` (`19`, `22`):** Khắc phục nút thắt `mean_slots` của `HYK-Full` bằng **`Concat + Mask` (`7,685` chiều)**, nâng cấp backbone `ConvNeXt-Small` (pretrained ImageNet-22k), áp dụng **Expert-Rate Calibration toàn dải `[0.05, 0.85]`**, Differential LR và preload tuần tự 13.9 GB vào RAM (`65.5s`). Đạt **`0.8571` Gold-58** (#1 trong các model 5-slot đơn lẻ; dẫn đầu cả 3 nhóm `OA`) | **`0.868 Public` | `0.856 Private`**.
+9. **`Exp-06` — `DINOv2 ViT-S/14` (`20`, `23`):** Kiểm chứng họ kiến trúc thứ 4 (Vision Transformer tự giám sát) trên cùng thiết lập `Concat + Mask`. Kết quả **`0.7010` Gold-58 | `0.729 Public` | `0.689 Private`** cho thấy ViT bị underfit khi fine-tune toàn bộ 12 block không warmup trên tập nhỏ có nhãn yếu → chủ động loại khỏi Ensemble.
+10. **`Ens-4` (`17`) & `Ens-5` (`21`) — Late Fusion Đa Kiến trúc:** Trộn xác suất sau `sigmoid` để khai thác tính bổ trợ giữa các họ kiến trúc mà không bị lệch thang logit. `Ens-4` đạt **`0.8925` Gold-58 | `0.902 Public` | `0.885 Private`**; bổ sung `ConvNeXt-S` vào **`Ens-5`** lập kỷ lục tự train **`0.8945` Gold-58** (vượt cả nhãn thầy LLM `0.8927`) | **`0.902 Public` | `0.886 Private`**.
+11. **`SOTA Ref` (`14`):** Tái lập nguyên bản 9 checkpoint (`sha256` verified) của `kain205/howsyourknee` đạt **`0.965 Public` | `0.954 Private`**, thiết lập mốc trần định lượng cho phần phân tích khoảng cách ở Mục 5.3.
+
+### 4.2. Tiến trình điểm số trên Gold-58 và Kaggle Leaderboard
 
 | ID | Mô hình & Cấu hình chính | Gold-58 AUC | Kaggle Public LB | Kaggle Private LB | Nhận xét chính |
 | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -197,7 +213,7 @@ $$\hat{p}_{\text{Ens-5}} = 0.22\,p_{\text{MRNet}} + 0.22\,p_{\text{HYK-Full}} + 
 ![Đường cong huấn luyện và kiểm định Gold-58 qua các epoch](figures/fig02_training_curves.png)
 *Hình 8: (a) Diễn biến Weighted BCE Training Loss và (b) Gold-58 Validation Macro-AUC qua 12 epoch của 7 mô hình tự huấn luyện. `DINOv2-S` (đường chấm xám) hội tụ rất chậm và dừng ở mức `0.701`, trong khi các mô hình 5-slot CNN/ConvNeXt/3D tăng đều và ổn định.*
 
-### 4.2. Tính bổ trợ giữa các họ kiến trúc trên 12 bệnh lý
+### 4.3. Tính bổ trợ giữa các họ kiến trúc trên 12 bệnh lý
 
 ![Heatmap ROC AUC từng bệnh lý trên 6 mô hình đơn và 2 tổ hợp Ensemble](figures/fig03_per_class_heatmap.png)
 *Hình 9: Ma trận ROC AUC theo từng bệnh lý trên Gold-58. Mỗi họ kiến trúc nắm giữ thế mạnh giải phẫu khác nhau, tạo ra mức tăng cộng hưởng rõ rệt khi ghép vào `Ens-5`.*
