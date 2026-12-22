@@ -60,6 +60,7 @@ Dự án cuối kỳ (6 ngày) phân tích, thực nghiệm và viết báo cáo
 | **SOTA Ref** | **`kain205/howsyourknee` Compact Ensemble 9 ckpts** (tái lập nguyên bản) | — | **`0.965`** | **`0.954`** |
 
 ## 5. Tài liệu quan trọng
+- **Báo cáo cuối kỳ (bản thảo đầy đủ kèm hình ảnh, công thức, sơ đồ):** [report/final_report.md](report/final_report.md)
 - Tổng hợp đầy đủ Kiến trúc, Kỹ thuật, Tiền xử lý & Kết quả: [docs/experiment_synthesis_report.md](docs/experiment_synthesis_report.md)
 - Kế hoạch & kết quả Survey dữ liệu: [docs/data_survey_plan.md](docs/data_survey_plan.md)
 - Kế hoạch Thực nghiệm & Ablation: [docs/experiment_plan.md](docs/experiment_plan.md)
