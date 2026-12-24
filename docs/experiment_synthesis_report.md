@@ -105,7 +105,7 @@ Tài liệu này tổng hợp đầy đủ dữ liệu, quy trình tiền xử l
    - **Thực hiện:** Chạy `EfficientNetV2-S` shared trên 3-slot, áp dụng **Random Horizontal Flip** như ảnh tự nhiên, chưa dùng calibration hay `site_bias`.
    - **Kết quả:** Suy giảm mạnh xuống Gold-58 = **`0.8289`** | **Public `0.834` | Private `0.817`** (`MCL` rớt xuống `0.7324`). **Bài học:** lật ngang ảnh MRI gối đảo ngược `Medial ↔ Lateral`, phá hỏng trực tiếp nhãn giải phẫu.
 5. **`Exp-02` — `HYK-Full` (`11`, `12`):**
-   - **Concept:** Kiểm chứng giả thuyết cốt lõi của repo `kain205/howsyourknee`: **tiền xử lý chuẩn giải phẫu (5-slot + `Laterality`) và khử nhiễu báo cáo bệnh viện (`Calibration` + `site_bias`) quan trọng hơn đổi backbone**.
+   - **Concept:** Kiểm chứng giả thuyết cốt lõi của kiến trúc `howsyourknee`: **tiền xử lý chuẩn giải phẫu (5-slot + `Laterality`) và khử nhiễu báo cáo bệnh viện (`Calibration` + `site_bias`) quan trọng hơn đổi backbone**.
    - **Thực hiện:** Giữ nguyên backbone `EfficientNetV2-S`, chuyển toàn bộ tiền xử lý sang **5-slot gốc (`src/howsyourknee/preprocess.py`: tách `Fluid` và `T1`, sort 3D, crop `160mm`, chuẩn hóa `Laterality`)**, **bỏ H-flip**, hiệu chuẩn `0.5 → 0.05`, và thêm training-only `site_bias` (9 nhóm ngôn ngữ).
    - **Kết quả:** Gold-58 = **`0.8488`** (`MCL` nhảy `+0.161` lên `0.8934`) | **Public `0.880` (+0.046) | Private `0.857` (+0.040)**.
 6. **`Exp-03` — `MRNet-v2` (`15`):**
@@ -128,7 +128,7 @@ Tài liệu này tổng hợp đầy đủ dữ liệu, quy trình tiền xử l
     - **Concept:** Vì 5 mô hình tốt nhất thuộc các họ kiến trúc khác nhau và mỗi mô hình dẫn đầu một nhóm bệnh lý riêng, trộn xác suất sau `sigmoid` (*Weighted Probability Averaging*) vừa triệt tiêu sai số riêng lẻ vừa tránh lệch thang logit giữa các mô hình có/không calibration.
     - **Thực hiện:** `Ens-4` (`0.25 MRNet + 0.30 HYK-Full + 0.30 MRNet-v2 + 0.15 3D-R18`) và `Ens-5` (`0.22 MRNet + 0.22 HYK-Full + 0.22 MRNet-v2 + 0.12 3D-R18 + 0.22 ConvNeXt-S`).
     - **Kết quả:** `Ens-4` đạt **Gold-58 `0.8925` | Public `0.902` | Private `0.885`**; **`Ens-5`** lập kỷ lục tự train **Gold-58 `0.8945`** (vượt cả nhãn thầy LLM `0.8927`) | **Public `0.902` | Private `0.886`**.
-11. **`SOTA Ref` — Tái lập `kain205/howsyourknee` Rank 38 (`14`):**
+11. **`SOTA Ref` — Tái lập `howsyourknee` Rank 38 (`14`):**
     - **Concept:** Tái lập nguyên bản giải pháp Rank 38/6,425 làm mốc trần đối chứng (*Upper Bound*) để định lượng chính xác khoảng cách còn lại của hệ tự train.
     - **Thực hiện:** Tải 9 checkpoint (`6× ConvNeXt-S in12k + 3× ConvNeXt-B CLIP`), xác thực `sha256`, chạy pipeline anchored `288px` (`OrthoFoundation`).
     - **Kết quả:** **Public `0.965` | Private `0.954`** (khớp 100% README tác giả).
@@ -147,7 +147,7 @@ Tài liệu này tổng hợp đầy đủ dữ liệu, quy trình tiền xử l
 | **`Exp-06`** | `DINOv2-S` (`20`, `23`) | **5-slot gốc** (`21` nhóm 2.5D, `224×224`) | **`vit_small_patch14_dinov2.lvd142m`** (`[CLS \|\| mean_patch]` = `768`) + `Mean+Max` + **`Concat + Mask` (`7685` chiều)** + `LayerNorm`. | Expert-Rate Calibration, `site_bias`, Differential LR (`enc 3e-5, head 1e-3, site 5e-3`), RAM preload `55.3s`, `bs=4, accum=4`, Best Ep7 (underfit do fine-tune full ViT không warmup trên tập nhỏ). |
 | **`Ens-4`** | `Ensemble 4-Arch` (`17`) | 3-slot + 5-slot (2.5D & 3D) trong 1 pass | Late Fusion (Weighted Probability Averaging sau `sigmoid`): `0.25 MRNet + 0.30 HYK-Full + 0.30 MRNet-v2 + 0.15 3D-R18`. | Không train thêm; bỏ `site_bias` ở inference. |
 | **`Ens-5`** | `Ensemble 5-Arch` (`21`) | 3-slot + 5-slot (2.5D & 3D) trong 1 pass | Late Fusion (loại `DINOv2-S`): **`0.22 MRNet + 0.22 HYK-Full + 0.22 MRNet-v2 + 0.12 3D-R18 + 0.22 ConvNeXt-S`**. | Không train thêm; đạt Gold-58 cao nhất (`0.8945`), **vượt cả nhãn LLM gốc (`0.8927`)**. |
-| **SOTA Ref** | `HYK Compact` (`14`) | Anchored `288px` crop `256` (`3.5mm` slabs, `OrthoFoundation` anchor) | Tái lập chính thức `kain205/howsyourknee` (Rank 38/6,425): `6× ConvNeXt-S in12k` + `3× ConvNeXt-B CLIP` (sha256 verified), `0.5 σ(mean_S) + 0.5 σ(mean_B)`. | Dùng nhãn 2 LLM (stevenleehans + GPT-6 Luna) + Image Teachers + 29-site offset + gold-in + external fastMRI (3/9 ckpt). |
+| **SOTA Ref** | `HYK Compact` (`14`) | Anchored `288px` crop `256` (`3.5mm` slabs, `OrthoFoundation` anchor) | Tái lập giải pháp tham chiếu `howsyourknee` (Rank 38/6,425): `6× ConvNeXt-S in12k` + `3× ConvNeXt-B CLIP` (sha256 verified), `0.5 σ(mean_S) + 0.5 σ(mean_B)`. | Dùng nhãn 2 LLM (stevenleehans + GPT-6 Luna) + Image Teachers + 29-site offset + gold-in + external fastMRI (3/9 ckpt). |
 
 ---
 
@@ -167,7 +167,7 @@ Tài liệu này tổng hợp đầy đủ dữ liệu, quy trình tiền xử l
 | `Exp-05` `ConvNeXt-S` (5-slot Concat + Expert-Rate Cal) | `0.8571` | `0.868` | `0.856` | Hoàn tất |
 | **`Ens-4` (4 kiến trúc tự train)** | **`0.8925`** | **`0.902`** | **`0.885`** | **Hoàn tất (vượt mốc 0.90 Public)** |
 | **`Ens-5` (5 kiến trúc tự train — thêm `ConvNeXt-S`)** | **`0.8945`** | **`0.902`** | **`0.886`** | **Kỷ lục tự train cao nhất (Private +0.001)** |
-| *SOTA Reference (`kain205/howsyourknee` 9-ckpt)* | — | *`0.965`* | *`0.954`* | *Đối chứng tái lập thành công* |
+| *SOTA Reference (`howsyourknee` 9-ckpt)* | — | *`0.965`* | *`0.954`* | *Đối chứng tái lập thành công* |
 
 *(Tương quan thứ hạng giữa `Gold-58` nội bộ và `Kaggle Private LB` trên toàn bộ 8 mốc chấm điểm đạt gần như đơn điệu tuyệt đối: `0.7010→0.689`, `0.8289→0.817`, `0.8352→0.840`, `0.8488→0.857`, `0.8571→0.856`, `0.8679→0.860`, `0.8925→0.885`, `0.8945→0.886`.)*
 

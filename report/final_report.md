@@ -27,7 +27,7 @@ Qua quá trình khảo sát dữ liệu, thiết kế pipeline tiền xử lý k
 2. **Tác động của tính toàn vẹn giải phẫu:** Trên cùng backbone `EfficientNetV2-S`, việc bỏ phép lật ngang (*Horizontal Flip* làm đảo nhãn `Medial ↔ Lateral`), chuyển từ `3-slot` sang `5-slot` chuẩn hóa `Laterality`, thêm hiệu chuẩn nhãn và `site_bias` giúp điểm Kaggle tăng **+0.046 Public / +0.040 Private** (`0.834 / 0.817` → `0.880 / 0.857`).
 3. **Sức mạnh của đa dạng kiến trúc (`Ens-5`):** Tổ hợp Late Fusion 5 mô hình tự huấn luyện (`MRNet` + `HYK-Full` + `MRNet-v2` + `3D-R18` + `ConvNeXt-S`, loại bỏ `DINOv2-S` bị underfit) đạt **Gold-58 = `0.8945`** (vượt cả độ chính xác nhãn thầy LLM `0.8927`) và đạt **Kaggle Public `0.902` | Private `0.886`** (`+0.032 Public / +0.026 Private` so với MRNet baseline `0.870 / 0.860`).
 4. **Độ tin cậy của thước đo nội bộ:** Trên 8 mốc đánh giá có cặp điểm đầy đủ, tương quan giữa `Gold-58` nội bộ và `Kaggle Private LB` đạt mức cực chặt (**Pearson $r = 0.993$, Spearman $\rho = 0.976$**).
-5. **Đối chứng SOTA Upper Bound:** Tái lập thành công nguyên bản giải pháp Rank 38/6,425 (`kain205/howsyourknee`, 9 checkpoints, kiểm chứng `sha256`) đạt chính xác **Public `0.965` | Private `0.954`**, từ đó bóc tách định lượng nguyên nhân khoảng cách `~0.06` còn lại.
+5. **Đối chứng SOTA Upper Bound:** Tái lập thành công giải pháp tham chiếu Rank 38/6,425 (`howsyourknee`, 9 checkpoints, kiểm chứng `sha256`) đạt chính xác **Public `0.965` | Private `0.954`**, từ đó bóc tách định lượng nguyên nhân khoảng cách `~0.06` còn lại.
 
 ---
 
@@ -183,13 +183,13 @@ Toàn bộ các lần chạy được thiết kế theo chuỗi kiểm chứng g
 2. **`Sanity Check` — Untrained MRNet (`07`):** Đo mức sàn Epoch 0 trước khi train (`0.4818` trên Gold-58), xác nhận pipeline đánh giá không rò rỉ dữ liệu.
 3. **`Exp-00` — `MRNet Baseline` (`05`, `08`):** Hiện đại hóa triết lý 3 nhánh mặt phẳng tách biệt của MRNet (Bien et al., 2018) bằng 3 nhánh `ResNet18` (2D) + `MaxPool` trên cache 3-slot. Đạt mốc chuẩn cao **`0.8679` Gold-58 | `0.870 Public` | `0.860 Private`**.
 4. **`Exp-01` — `HYK-3s Adapted` (`06`, `09`):** Thử chuyển sang 1 backbone 2.5D dùng chung (`EfficientNetV2-S`) trên cùng cache 3-slot và thêm Random Horizontal Flip. Điểm tụt xuống **`0.8289` Gold-58 | `0.834 Public` | `0.817 Private`** (`MCL` giảm mạnh xuống `0.7324`), phát hiện lỗi giải phẫu nghiêm trọng do lật ngang đảo `Medial ↔ Lateral`.
-5. **`Exp-02` — `HYK-Full` (`11`, `12`):** Giữ nguyên backbone `EfficientNetV2-S`, chuyển sang tiền xử lý **5-slot gốc từ repo `kain205/howsyourknee` (`src/howsyourknee/preprocess.py`)**, bỏ Horizontal Flip, thêm hiệu chuẩn `0.5 → 0.05` và `site_bias` 9 nhóm ngôn ngữ. Điểm bật tăng **`+0.046 Public / +0.040 Private`** lên **`0.880 / 0.857`** (`MCL` phục hồi `+0.161` lên `0.8934`), chứng minh tính toàn vẹn giải phẫu là đòn bẩy quan trọng nhất.
+5. **`Exp-02` — `HYK-Full` (`11`, `12`):** Giữ nguyên backbone `EfficientNetV2-S`, chuyển sang tiền xử lý **5-slot gốc (`howsyourknee/preprocess.py`)**, bỏ Horizontal Flip, thêm hiệu chuẩn `0.5 → 0.05` và `site_bias` 9 nhóm ngôn ngữ. Điểm bật tăng **`+0.046 Public / +0.040 Private`** lên **`0.880 / 0.857`** (`MCL` phục hồi `+0.161` lên `0.8934`), chứng minh tính toàn vẹn giải phẫu là đòn bẩy quan trọng nhất.
 6. **`Exp-03` — `MRNet-v2` (`15`):** Lai ghép thiết kế 3 nhánh riêng theo mặt phẳng (`3× ResNet34 2.5D` + `Mean+Max`) với dữ liệu 5-slot, Calibration và `site_bias`. Đạt **`0.8550` Gold-58**, đứng #1 đơn lẻ ở `Medial Meniscus (0.917)`, `MCL (0.916)`, `Baker's (0.987)` và `Synovitis (0.783)`.
 7. **`Exp-04` — `3D ResNet-18` (`16`, `18`):** Kiểm chứng giả thuyết tích chập 3 chiều (`r3d_18`, `5×12×112×112`) nắm bắt tốt cấu trúc giải phẫu chạy xiên liên tục. Đạt **`0.8352` Gold-58 | `0.859 Public` | `0.840 Private`** và đứng **#1 toàn bảng ở `ACL (0.9436)`**, dù chịu thiệt ở `Fracture (0.724)` do độ phân giải `112×112`.
 8. **`Exp-05` — `ConvNeXt-Small in22k` (`19`, `22`):** Khắc phục nút thắt `mean_slots` của `HYK-Full` bằng **`Concat + Mask` (`7,685` chiều)**, nâng cấp backbone `ConvNeXt-Small` (pretrained ImageNet-22k), áp dụng **Expert-Rate Calibration toàn dải `[0.05, 0.85]`**, Differential LR và preload tuần tự 13.9 GB vào RAM (`65.5s`). Đạt **`0.8571` Gold-58** (#1 trong các model 5-slot đơn lẻ; dẫn đầu cả 3 nhóm `OA`) | **`0.868 Public` | `0.856 Private`**.
 9. **`Exp-06` — `DINOv2 ViT-S/14` (`20`, `23`):** Kiểm chứng họ kiến trúc thứ 4 (Vision Transformer tự giám sát) trên cùng thiết lập `Concat + Mask`. Kết quả **`0.7010` Gold-58 | `0.729 Public` | `0.689 Private`** cho thấy ViT bị underfit khi fine-tune toàn bộ 12 block không warmup trên tập nhỏ có nhãn yếu → chủ động loại khỏi Ensemble.
 10. **`Ens-4` (`17`) & `Ens-5` (`21`) — Late Fusion Đa Kiến trúc:** Trộn xác suất sau `sigmoid` để khai thác tính bổ trợ giữa các họ kiến trúc mà không bị lệch thang logit. `Ens-4` đạt **`0.8925` Gold-58 | `0.902 Public` | `0.885 Private`**; bổ sung `ConvNeXt-S` vào **`Ens-5`** lập kỷ lục tự train **`0.8945` Gold-58** (vượt cả nhãn thầy LLM `0.8927`) | **`0.902 Public` | `0.886 Private`**.
-11. **`SOTA Ref` (`14`):** Tái lập nguyên bản 9 checkpoint (`sha256` verified) của `kain205/howsyourknee` đạt **`0.965 Public` | `0.954 Private`**, thiết lập mốc trần định lượng cho phần phân tích khoảng cách ở Mục 5.3.
+11. **`SOTA Ref` (`14`):** Tái lập 9 checkpoint (`sha256` verified) của giải pháp tham chiếu `howsyourknee` đạt **`0.965 Public` | `0.954 Private`**, thiết lập mốc trần định lượng cho phần phân tích khoảng cách ở Mục 5.3.
 
 ### 4.2. Tiến trình điểm số trên Gold-58 và Kaggle Leaderboard
 
@@ -205,7 +205,7 @@ Toàn bộ các lần chạy được thiết kế theo chuỗi kiểm chứng g
 | `Exp-05` | `ConvNeXt-S in22k` (5-slot Concat + Expert Cal) | `0.8571` | `0.868` | `0.856` | #1 model 5-slot đơn lẻ; dẫn đầu cả 3 nhóm `OA`. |
 | **`Ens-4`** | **Ensemble 4 kiến trúc** (`MRNet+HYK-F+MRNV2+3D`) | `0.8925` | **`0.902`** | `0.885` | Lần đầu vượt mốc `0.90` Public LB (`+0.032` so với MRNet). |
 | **`Ens-5`** | **Ensemble 5 kiến trúc** (`Ens-4 + ConvNeXt-S`) | **`0.8945`** | **`0.902`** | **`0.886`** | **Kỷ lục tự train cao nhất**; vượt cả nhãn thầy LLM (`0.8927`). |
-| *SOTA Ref* | *`kain205/howsyourknee` (9-ckpt, Rank 38)* | — | *`0.965`* | *`0.954`* | *Mốc đối chứng tái lập khớp 100% README tác giả.* |
+| *SOTA Ref* | *`howsyourknee` (9-ckpt, Rank 38)* | — | *`0.965`* | *`0.954`* | *Mốc đối chứng tái lập khớp 100% kết quả công bố.* |
 
 ![Tiến trình điểm số qua các thực nghiệm và tương quan Local Gold-58 vs Kaggle Private LB](figures/fig01_lb_progression.png)
 *Hình 7: (a) Tiến trình Macro-AUC từ baseline chưa train tới `Ens-5` và SOTA đối chứng; (b) Tương quan tuyến tính và thứ hạng cực chặt giữa `Gold-58` nội bộ và `Kaggle Private LB` (Pearson $r = 0.993$, Spearman $\rho = 0.976$).*
@@ -247,7 +247,7 @@ Các quy luật bổ trợ nổi bật:
 
 ### 5.3. Bóc tách khoảng cách với mốc SOTA Rank 38 (`0.902 / 0.886` vs `0.965 / 0.954`)
 
-Khoảng chênh `~0.06` giữa hệ thống tự huấn luyện `Ens-5` trên Kaggle T4 và mốc đối chứng `kain205/howsyourknee` (được tái lập thành công tại `14_submit_hyk_compact_ensemble`) đến từ 4 yếu tố đã được định lượng:
+Khoảng chênh `~0.06` giữa hệ thống tự huấn luyện `Ens-5` trên Kaggle T4 và mốc đối chứng `howsyourknee` (được tái lập thành công tại `14_submit_hyk_compact_ensemble`) đến từ 4 yếu tố đã được định lượng:
 
 1. **Đa nguồn nhãn LLM chấm theo rubric + Self-Distillation Image Teacher (`~+0.033`):** Đội Rank 38 kết hợp nhãn của `stevenleehans` với GPT-6 Luna chấm riêng từng tiêu chuẩn định lượng (vd mức độ hẹp khe khớp >50% cho OA, kích thước tràn dịch trung bình trở lên), sau đó trộn `50%` với dự đoán OOF của mô hình ảnh.
 2. **Độ mịn của `site_bias` (`~+0.006`):** Nhóm 29 cụm bệnh viện/máy chụp thay vì 9 nhóm ngôn ngữ thô.
@@ -274,6 +274,6 @@ Các hướng phát triển khả thi tiếp theo nếu mở rộng tài nguyên
 3. Liu, Z., Mao, H., Wu, C.-Y., et al. (2022). *A ConvNet for the 2020s (ConvNeXt).* CVPR 2022.
 4. Oquab, M., Darcet, T., Moutakanni, T., et al. (2023). *DINOv2: Learning Robust Visual Features without Supervision.* TMLR.
 5. RSNA Knee Abnormality Detection Competition (Kaggle): `https://www.kaggle.com/competitions/rsna-knee-abnormality-detection`
-6. `kain205/howsyourknee` (Rank 38/6,425 Solution): `https://github.com/kain205/howsyourknee`
+6. `howsyourknee` — RSNA Knee Abnormality Detection 2026 Reference Solution (Rank 38/6,425, Compact Ensemble 9 checkpoints).
 7. `stevenleehans/rsna-knee-llm-report-labels` (Public LLM Report Labels): `https://www.kaggle.com/datasets/stevenleehans/rsna-knee-llm-report-labels`
 8. **Nhật ký thực nghiệm chi tiết & Toàn bộ 23 Kaggle Notebooks:** lưu tại [docs/experiment_log.csv](../docs/experiment_log.csv), [docs/experiment_synthesis_report.md](../docs/experiment_synthesis_report.md), và `notebooks/01` → `notebooks/23`.

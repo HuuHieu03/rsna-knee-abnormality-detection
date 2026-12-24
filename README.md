@@ -57,7 +57,7 @@ Dự án cuối kỳ (6 ngày) phân tích, thực nghiệm và viết báo cáo
 | **Exp-05** | **ConvNeXt-S (in22k)** (5-slot `Concat+Mask` + Expert-Rate Cal + `site_bias`) | `0.8571` | `0.868` | `0.856` |
 | **Ens-4** | **Ensemble 4 kiến trúc tự train** (`MRNet + HYK-Full + MRNet-v2 + 3D-R18`) | `0.8925` | **`0.902`** | `0.885` |
 | **Ens-5** | **Ensemble 5 kiến trúc tự train** (`Ens-4 + ConvNeXt-S`, loại `DINOv2-S`) | **`0.8945`** | **`0.902`** | **`0.886`** |
-| **SOTA Ref** | **`kain205/howsyourknee` Compact Ensemble 9 ckpts** (tái lập nguyên bản) | — | **`0.965`** | **`0.954`** |
+| **SOTA Ref** | **`howsyourknee` Compact Ensemble 9 ckpts** (tái lập đối chứng) | — | **`0.965`** | **`0.954`** |
 
 ## 5. Tài liệu quan trọng
 - **Báo cáo cuối kỳ (bản thảo đầy đủ kèm hình ảnh, công thức, sơ đồ):** [report/final_report.md](report/final_report.md)
