@@ -62,7 +62,7 @@ Tài liệu này tổng hợp đầy đủ dữ liệu, quy trình tiền xử l
 | :--- | :---: | :--- |
 | Regex v1 (từ khóa cơ bản) | `0.6358` | Mù với báo cáo ngoài tiếng Anh, dễ nhầm câu phủ định. |
 | Regex v2 (tách mệnh đề + cửa sổ phủ định) | `0.6971` | Cải thiện tiếng Anh nhưng vẫn thất bại trên 8 ngôn ngữ còn lại. |
-| LLM đọc mù trực tiếp 58 ca Gold (Antigravity) | `0.8936` | Hiểu ngữ cảnh đa ngôn ngữ và mức độ nặng/nhẹ. |
+| LLM đọc mù trực tiếp 58 ca Gold | `0.8936` | Hiểu ngữ cảnh đa ngôn ngữ và mức độ nặng/nhẹ. |
 | **LLM công khai (`llm_labels_v4_blend.csv`) — Đang dùng** | **`0.8927`** | Tương đương mức đọc trực tiếp, phủ đủ 4,349 ca train. |
 
 ### 3.2. Kỹ thuật hiệu chuẩn nhãn & khử lệch bệnh viện
@@ -131,7 +131,7 @@ Tài liệu này tổng hợp đầy đủ dữ liệu, quy trình tiền xử l
 11. **`SOTA Ref` — Tái lập `howsyourknee` Rank 38 (`14`):**
     - **Concept:** Tái lập nguyên bản giải pháp Rank 38/6,425 làm mốc trần đối chứng (*Upper Bound*) để định lượng chính xác khoảng cách còn lại của hệ tự train.
     - **Thực hiện:** Tải 9 checkpoint (`6× ConvNeXt-S in12k + 3× ConvNeXt-B CLIP`), xác thực `sha256`, chạy pipeline anchored `288px` (`OrthoFoundation`).
-    - **Kết quả:** **Public `0.965` | Private `0.954`** (khớp 100% README tác giả).
+    - **Kết quả:** **Public `0.965` | Private `0.954`** (khớp 100% kết quả chuẩn công bố).
 
 ### 4.2. Bảng đối chiếu Cấu hình Kỹ thuật
 
@@ -147,7 +147,7 @@ Tài liệu này tổng hợp đầy đủ dữ liệu, quy trình tiền xử l
 | **`Exp-06`** | `DINOv2-S` (`20`, `23`) | **5-slot gốc** (`21` nhóm 2.5D, `224×224`) | **`vit_small_patch14_dinov2.lvd142m`** (`[CLS \|\| mean_patch]` = `768`) + `Mean+Max` + **`Concat + Mask` (`7685` chiều)** + `LayerNorm`. | Expert-Rate Calibration, `site_bias`, Differential LR (`enc 3e-5, head 1e-3, site 5e-3`), RAM preload `55.3s`, `bs=4, accum=4`, Best Ep7 (underfit do fine-tune full ViT không warmup trên tập nhỏ). |
 | **`Ens-4`** | `Ensemble 4-Arch` (`17`) | 3-slot + 5-slot (2.5D & 3D) trong 1 pass | Late Fusion (Weighted Probability Averaging sau `sigmoid`): `0.25 MRNet + 0.30 HYK-Full + 0.30 MRNet-v2 + 0.15 3D-R18`. | Không train thêm; bỏ `site_bias` ở inference. |
 | **`Ens-5`** | `Ensemble 5-Arch` (`21`) | 3-slot + 5-slot (2.5D & 3D) trong 1 pass | Late Fusion (loại `DINOv2-S`): **`0.22 MRNet + 0.22 HYK-Full + 0.22 MRNet-v2 + 0.12 3D-R18 + 0.22 ConvNeXt-S`**. | Không train thêm; đạt Gold-58 cao nhất (`0.8945`), **vượt cả nhãn LLM gốc (`0.8927`)**. |
-| **SOTA Ref** | `HYK Compact` (`14`) | Anchored `288px` crop `256` (`3.5mm` slabs, `OrthoFoundation` anchor) | Tái lập giải pháp tham chiếu `howsyourknee` (Rank 38/6,425): `6× ConvNeXt-S in12k` + `3× ConvNeXt-B CLIP` (sha256 verified), `0.5 σ(mean_S) + 0.5 σ(mean_B)`. | Dùng nhãn 2 LLM (stevenleehans + GPT-6 Luna) + Image Teachers + 29-site offset + gold-in + external fastMRI (3/9 ckpt). |
+| **SOTA Ref** | `HYK Compact` (`14`) | Anchored `288px` crop `256` (`3.5mm` slabs, `OrthoFoundation` anchor) | Tái lập giải pháp tham chiếu `howsyourknee` (Rank 38/6,425): `6× ConvNeXt-S in12k` + `3× ConvNeXt-B CLIP` (sha256 verified), `0.5 σ(mean_S) + 0.5 σ(mean_B)`. | Dùng nhãn 2 LLM (`llm_labels_v4_blend` + GPT-6 Luna) + Image Teachers + 29-site offset + gold-in + external fastMRI (3/9 ckpt). |
 
 ---
 

@@ -42,7 +42,7 @@ Dự án cuối kỳ (6 ngày) phân tích, thực nghiệm và viết báo cáo
 | :--- | :--- | :---: |
 | Silver v1 | Regex / Từ khóa cơ bản | `0.6358` |
 | Silver v2 | Clause-level + Negation Window + Đa ngôn ngữ (0 GPU) | `0.6971` |
-| LLM (Antigravity / `stevenleehans v4_blend`) | LLM đọc hiểu đa ngôn ngữ | **`0.8936` / `0.8927`** |
+| LLM (Đọc mù trực tiếp / `llm_labels_v4_blend`) | LLM đọc hiểu đa ngôn ngữ | **`0.8936` / `0.8927`** |
 
 ### B. Mô hình Ảnh MRI (Đánh giá thuần ảnh, không dùng `Report`)
 | Exp ID | Mô hình & Pipeline | Local Gold-58 | **Kaggle Public LB** | **Kaggle Private LB** |
@@ -52,7 +52,7 @@ Dự án cuối kỳ (6 ngày) phân tích, thực nghiệm và viết báo cáo
 | **Exp-01** | **HYK-3s (rút gọn)** (`EffNetV2-S` shared, 3-slot, có H-flip) | `0.8289` | `0.834` | `0.817` |
 | **Exp-04** | **3D ResNet-18** (`r3d_18`, 5-slot 3D `112×112` + `site_bias`) | `0.8352` | `0.859` | `0.840` |
 | **Exp-00** | **MRNet Baseline** (3× `ResNet18` + Max Pool, 3-slot) | `0.8679` | `0.870` | `0.860` |
-| **Exp-02** | **HYK-Full (repo gốc)** (5-slot + Laterality + Label Cal + `site_bias`) | `0.8488` | `0.880` | `0.857` |
+| **Exp-02** | **HYK-Full (5-slot chuẩn)** (5-slot + Laterality + Label Cal + `site_bias`) | `0.8488` | `0.880` | `0.857` |
 | **Exp-03** | **MRNet-v2** (3× `ResNet34` 2.5D + `Mean+Max`, 5-slot + `site_bias`) | `0.8550` | — | — |
 | **Exp-05** | **ConvNeXt-S (in22k)** (5-slot `Concat+Mask` + Expert-Rate Cal + `site_bias`) | `0.8571` | `0.868` | `0.856` |
 | **Ens-4** | **Ensemble 4 kiến trúc tự train** (`MRNet + HYK-Full + MRNet-v2 + 3D-R18`) | `0.8925` | **`0.902`** | `0.885` |

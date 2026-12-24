@@ -249,7 +249,7 @@ Các quy luật bổ trợ nổi bật:
 
 Khoảng chênh `~0.06` giữa hệ thống tự huấn luyện `Ens-5` trên Kaggle T4 và mốc đối chứng `howsyourknee` (được tái lập thành công tại `14_submit_hyk_compact_ensemble`) đến từ 4 yếu tố đã được định lượng:
 
-1. **Đa nguồn nhãn LLM chấm theo rubric + Self-Distillation Image Teacher (`~+0.033`):** Đội Rank 38 kết hợp nhãn của `stevenleehans` với GPT-6 Luna chấm riêng từng tiêu chuẩn định lượng (vd mức độ hẹp khe khớp >50% cho OA, kích thước tràn dịch trung bình trở lên), sau đó trộn `50%` với dự đoán OOF của mô hình ảnh.
+1. **Đa nguồn nhãn LLM chấm theo rubric + Self-Distillation Image Teacher (`~+0.033`):** Giải pháp tham chiếu Rank 38 kết hợp bộ nhãn `llm_labels_v4_blend` với GPT-6 Luna chấm riêng từng tiêu chuẩn định lượng (vd mức độ hẹp khe khớp >50% cho OA, kích thước tràn dịch trung bình trở lên), sau đó trộn `50%` với dự đoán OOF của mô hình ảnh.
 2. **Độ mịn của `site_bias` (`~+0.006`):** Nhóm 29 cụm bệnh viện/máy chụp thay vì 9 nhóm ngôn ngữ thô.
 3. **Định vị khớp gối (*Knee Anchor*) & độ phân giải `288px` (`~+0.012`):** Dùng mô hình định vị giải phẫu (pretrained trên SKM-TEA) cắt chính xác vùng khớp ở độ phân giải cao hơn (`288px`, `3.5mm` slabs) kết hợp huấn luyện trên toàn bộ 4,407 ca (`gold-in`).
 4. **Dữ liệu ngoài (`fastMRI knee` + `fastMRI+`) & mô hình lớn hơn (`ConvNeXt-B CLIP`):** Mở rộng quy mô dữ liệu và pretraining đa phương thức vượt quá giới hạn tài nguyên Kaggle free trong 6 ngày.
@@ -275,5 +275,5 @@ Các hướng phát triển khả thi tiếp theo nếu mở rộng tài nguyên
 4. Oquab, M., Darcet, T., Moutakanni, T., et al. (2023). *DINOv2: Learning Robust Visual Features without Supervision.* TMLR.
 5. RSNA Knee Abnormality Detection Competition (Kaggle): `https://www.kaggle.com/competitions/rsna-knee-abnormality-detection`
 6. `howsyourknee` — RSNA Knee Abnormality Detection 2026 Reference Solution (Rank 38/6,425, Compact Ensemble 9 checkpoints).
-7. `stevenleehans/rsna-knee-llm-report-labels` (Public LLM Report Labels): `https://www.kaggle.com/datasets/stevenleehans/rsna-knee-llm-report-labels`
+7. RSNA Knee Public LLM Report Labels Dataset (`llm_labels_v4_blend.csv`).
 8. **Nhật ký thực nghiệm chi tiết & Toàn bộ 23 Kaggle Notebooks:** lưu tại [docs/experiment_log.csv](../docs/experiment_log.csv), [docs/experiment_synthesis_report.md](../docs/experiment_synthesis_report.md), và `notebooks/01` → `notebooks/23`.
